@@ -84,10 +84,10 @@ canvas{display:block;width:100%;aspect-ratio:900/440;touch-action:manipulation;g
  <canvas id="scene" width="900" height="440" role="img" aria-label="En trädgård. Du sitter till vänster med en visselpipa och en godisburk. Miso, en liten grön varelse, håller till en bit bort.">Din webbläsare behöver stöd för canvas.</canvas>
  <div class="overlay" id="overlay">
   <div class="welcome">
-   <h2 id="welcomeTitle">Få Miso att komma.</h2>
+   <h2 id="welcomeTitle">Locka på Miso.</h2>
    <p id="welcomeText">Du har 60 sekunder. Vissla, så kommer Miso. Du kan också baka godis till burken, men det tar tid. Klockan startar vid ditt första tryck.</p>
    <div class="row">
-    <button id="start" class="primary">Hej Miso! Nu börjar vi.</button>
+    <button id="start" class="primary">Nu börjar vi!</button>
    </div>
   </div>
  </div>
@@ -338,7 +338,7 @@ function renderResults(a){
 
 // ---------- Knappar ----------
 function start(){newGame();running=true;$('overlay').hidden=true;$('whistle').focus({preventScroll:true});say(free?'Fri lek. Ingen klocka.':'Klockan startar vid ditt första tryck.','Vissla eller baka?');updateButtons();}
-function intro(){running=false;newGame();$('welcomeTitle').textContent=free?'Fri lek.':'En ny liten Miso.';$('welcomeText').textContent=free?'Ingen klocka. Prova att bara vissla, och prova sedan att fylla burken.':'Den har aldrig hört en visselpipa. Burken är tom. Du har 60 sekunder.';$('start').textContent='Hej Miso! Nu börjar vi.';$('overlay').hidden=false;say('Så många besök du hinner på 60 sekunder.','Titta på hur fort Miso kommer. Det visar hur väl pipan fungerar.');}
+function intro(){running=false;newGame();$('welcomeTitle').textContent=free?'Fri lek.':'Locka på Miso.';$('welcomeText').textContent=free?'Ingen klocka. Prova att bara vissla, och prova sedan att fylla burken.':'Den har aldrig hört en visselpipa. Burken är tom. Du har 60 sekunder.';$('start').textContent='Nu börjar vi!';$('overlay').hidden=false;say('Så många besök du hinner på 60 sekunder.','Titta på hur fort Miso kommer. Det visar hur väl pipan fungerar.');}
 $('start').onclick=start;$('whistle').onclick=whistle;$('bake').onclick=bake;$('reset').onclick=intro;
 document.addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;const tag=e.target.tagName,ours=e.target.id==='whistle'||e.target.id==='bake',other=tag==='BUTTON'&&!ours||tag==='A';
  if(e.code==='Space'){if(other)return;e.preventDefault();whistle();}
