@@ -206,7 +206,7 @@ canvas{display:block;width:100%;aspect-ratio:900/440;touch-action:manipulation;g
   <li><b>Nyhetsvärde.</b> Ett nytt ljud väcker intresse. Värdet sjunker med en fjärdedel för varje vissling, oavsett vad du gör.</li>
   <li><b>Historik.</b> Börjar på noll. Stiger när Miso hittar en kaka och halveras när burken är tom.</li>
  </ul>
- <p>Tillsammans ger de pipans styrka. Den avgör två saker: hur ofta Miso svarar på en vissling och hur fort den kommer. Vid full styrka kommer Miso varje gång. Vid en fjärdedels styrka behövs två visslingar för ett besök, och sedan allt fler.</p>
+ <p>Tillsammans ger de pipans styrka. Den avgör två saker: hur ofta Miso svarar på en vissling och hur fort den kommer. Vid full styrka kommer Miso varje gång. Ju lägre styrka, desto fler visslingar behövs i genomsnitt för ett besök.</p>
  <p>Det finns ingen slump. Miso svarar i takt med styrkan, så samma val ger samma resultat.</p>
  <p>Siffrorna är valda så att kakor lönar sig tydligt. Spelet visar en tanke. Det bevisar den inte. Miso är dessutom alltid lika sugen på kakor, det finns inga obehagliga konsekvenser och bara en signal.</p>
 
@@ -239,7 +239,7 @@ canvas{display:block;width:100%;aspect-ratio:900/440;touch-action:manipulation;g
 class WhistleModel{
  constructor(){this.N=.85;this.V=0;this.due=.5;}
  strength(){return 1-(1-this.N)*(1-this.V);}        // hur väl pipan fungerar just nu
- whistle(){const s=this.strength();this.N=Math.max(.05,this.N*.75);this.due+=Math.min(1,s*2);const came=this.due>=1;if(came)this.due-=1;return{s,came};}   // svarar i takt med styrkan, utan slump
+ whistle(){const s=this.strength();this.N=Math.max(.05,this.N*.75);this.due+=Math.min(1,s*1.3);const came=this.due>=1;if(came)this.due-=1;return{s,came};}   // svarar i takt med styrkan, utan slump
  visit(fed){if(fed)this.V+=.6*(1-this.V);else this.V*=.5;}
  static tripTime(s){return .45+11*(1-s)*(1-s);}      // sekunder från vissling till framkomst
 }
