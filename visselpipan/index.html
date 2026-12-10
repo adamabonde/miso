@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visselpipan</title>
-<meta name="claude:search" content="Visselpipan är ett litet webbspel på svenska om beteendeanalys. På 60 sekunder ska du få den gröna varelsen Miso att komma så många gånger som möjligt, genom att vissla och baka godis. Ett A-B-C-diagram visar hur konsekvensen ändrar pilen mellan signal och beteende. Mjuk trädgårdsgrafik i salviagrönt och grädde, med fördjupande text om signaler, konsekvenser och kundupplevelse.">
+<meta name="claude:search" content="Visselpipan är ett litet webbspel på svenska om beteendeanalys. På 60 sekunder ska du få den gröna varelsen Miso att komma så många gånger som möjligt, genom att vissla och baka kakor. Ett A-B-C-diagram visar hur konsekvensen ändrar pilen mellan signal och beteende. Mjuk trädgårdsgrafik i salviagrönt och grädde, med fördjupande text om signaler, konsekvenser och kundupplevelse.">
 <style>
 /* Plan: Misos trädgård, ett enda ljust tema. Spelet överst, läsningen under, en spalt. */
 :root{color-scheme:light;--paper:#f6f3e9;--field:#e8eddc;--ink:#273d32;--soft:#62705b;--line:#d5dacb;--leaf:#344d38;--leaf-deep:#203322;--sage:#a9c58b;--gold:#dfa63f;--gold-deep:#a8741c;--blue:#477ee2;--font:ui-rounded,"Avenir Next","Nunito",system-ui,sans-serif}
@@ -41,7 +41,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 <section class="intro">
  <div>
   <h1>60 sekunder. Hur många gånger kommer Miso?</h1>
-  <p>Att vissla går fort. Att baka godis tar tid.</p>
+  <p>Att vissla går fort. Att baka kakor tar tid.</p>
  </div>
 </section>
 
@@ -81,11 +81,11 @@ canvas{display:block;width:100%;aspect-ratio:900/440;touch-action:manipulation;g
 <div class="world">
  <div class="timer" aria-label="Sekunder kvar"><b id="clock">60</b> s</div>
  <div class="score" id="score" aria-hidden="true"><span>♥</span><b id="scoreN">0</b></div>
- <canvas id="scene" width="900" height="440" role="img" aria-label="En trädgård. Du sitter till vänster med en visselpipa och en godisburk. Miso, en liten grön varelse, håller till en bit bort.">Din webbläsare behöver stöd för canvas.</canvas>
+ <canvas id="scene" width="900" height="440" role="img" aria-label="En trädgård. Du sitter till vänster med en visselpipa och en kakburk. Miso, en liten grön varelse, håller till en bit bort.">Din webbläsare behöver stöd för canvas.</canvas>
  <div class="overlay" id="overlay">
   <div class="welcome">
    <h2 id="welcomeTitle">Locka på Miso.</h2>
-   <p id="welcomeText">Du har 60 sekunder. Vissla, så kommer Miso. Du kan också baka godis till burken, men det tar tid. Klockan startar vid ditt första tryck.</p>
+   <p id="welcomeText">Du har 60 sekunder. Vissla, så kommer Miso. Du kan också baka kakor till burken, men det tar tid. Klockan startar vid ditt första tryck.</p>
    <div class="row">
     <button id="start" class="primary">Nu börjar vi!</button>
    </div>
@@ -97,7 +97,7 @@ canvas{display:block;width:100%;aspect-ratio:900/440;touch-action:manipulation;g
  <div class="feedback" aria-live="polite"><strong id="feedback">Så många besök du hinner på 60 sekunder.</strong><p id="subfeedback">Titta på hur fort Miso kommer. Det visar hur väl pipan fungerar.</p></div>
  <div class="buttons">
   <button class="primary" id="whistle" disabled>♪ Vissla<small class="key">MELLANSLAG</small></button>
-  <button class="treat" id="bake" disabled><span id="bakeFill"></span><b>Baka godis</b><small class="key">ENTER</small></button>
+  <button class="treat" id="bake" disabled><span id="bakeFill"></span><b>Baka kakor</b><small class="key">ENTER</small></button>
  </div>
 </section>
 
@@ -150,14 +150,14 @@ canvas{display:block;width:100%;aspect-ratio:900/440;touch-action:manipulation;g
 <section class="results" id="results" hidden aria-labelledby="resTitle">
  <h2 id="resTitle">Dina försök</h2>
  <table class="tries" id="triesTable">
-  <thead><tr><th scope="col">Försök</th><th scope="col">Miso kom</th><th scope="col">Godis bakade</th><th scope="col">Tid på godis</th><th scope="col">Besök för besök</th></tr></thead>
+  <thead><tr><th scope="col">Försök</th><th scope="col">Miso kom</th><th scope="col">Kakor bakade</th><th scope="col">Tid på kakor</th><th scope="col">Besök för besök</th></tr></thead>
   <tbody id="tries"></tbody>
  </table>
  <details class="more">
   <summary>Se hur pipan fungerade under minuten</summary>
   <p id="resText"></p>
   <div class="chartwrap" id="chart"></div>
-  <div class="chart-key"><span><i></i>hur väl pipan fungerar</span><span><i class="band"></i>du bakar</span><span><i class="dot paid" style="border:1.5px solid var(--gold-deep);width:10px;height:10px;border-radius:50%;background:var(--gold)"></i>Miso hittade godis</span><span><i class="dot came" style="width:10px;height:10px;border-radius:50%"></i>tom burk</span></div>
+  <div class="chart-key"><span><i></i>hur väl pipan fungerar</span><span><i class="band"></i>du bakar</span><span><i class="dot paid" style="border:1.5px solid var(--gold-deep);width:10px;height:10px;border-radius:50%;background:var(--gold)"></i>Miso hittade en kaka</span><span><i class="dot came" style="width:10px;height:10px;border-radius:50%"></i>tom burk</span></div>
  </details>
  <details class="more read">
   <summary>Vad var det som hände?</summary>
@@ -167,7 +167,7 @@ canvas{display:block;width:100%;aspect-ratio:900/440;touch-action:manipulation;g
  <div class="abc-labels">
   <div><b>Visselpipan</b>signalen</div>
   <div><b>Miso kommer</b>beteendet</div>
-  <div><b>Godis eller tomt</b>konsekvensen</div>
+  <div><b>Kaka eller tomt</b>konsekvensen</div>
  </div>
  <svg viewBox="0 0 600 108" role="img" aria-label="A, signalen, leder till B, beteendet, som följs av C, konsekvensen. En streckad pil går från C tillbaka till pilen mellan A och B.">
   <line x1="136" y1="38" x2="250" y2="38" stroke="#9aa78c" stroke-width="2" stroke-linecap="round"/>
@@ -183,7 +183,7 @@ canvas{display:block;width:100%;aspect-ratio:900/440;touch-action:manipulation;g
  <p class="abc-loop">C ändrar hur A fungerar nästa gång.</p>
 </div>
 
- <p>A är det som händer före beteendet. Här är det visslingen. B är beteendet: Miso kommer. C är konsekvensen: godis eller en tom burk.</p>
+ <p>A är det som händer före beteendet. Här är det visslingen. B är beteendet: Miso kommer. C är konsekvensen: en kaka eller en tom burk.</p>
  <p>Visslingen tvingar inte Miso att komma. Den talar om att det kan löna sig att komma just nu. Hur starkt den gör det beror på vad Miso hittade de tidigare gångerna. Därför går den streckade pilen från C tillbaka till pilen mellan A och B. Konsekvensen kan inte ändra det besök som redan skett. Den ändrar hur pipan fungerar nästa gång.</p>
 
  <h3>Varför fungerade pipan i början?</h3>
@@ -195,19 +195,19 @@ canvas{display:block;width:100%;aspect-ratio:900/440;touch-action:manipulation;g
  <p>Vi gör mer av det som lönar sig snabbt. Det gäller dig som spelar lika mycket som Miso. Därför är det lätt att fortsätta vissla fast det fungerar allt sämre.</p>
 
  <h3>Vad har det med kunder att göra?</h3>
- <p>Visslingen är annonsen, mejlet, notisen eller kampanjen. Godiset är upplevelsen av produkten eller tjänsten: det kunden faktiskt får när den kommer.</p>
+ <p>Visslingen är annonsen, mejlet, notisen eller kampanjen. Kakan är upplevelsen av produkten eller tjänsten: det kunden faktiskt får när den kommer.</p>
  <p>Kommunikation går fort att ändra och ger siffror samma dag. Att förbättra upplevelsen tar tid, och effekten syns först i om kunden kommer tillbaka. Därför är det lätt att lägga för mycket på pipan och för lite på burken.</p>
- <p>Pipan behövs. Utan vissling kommer ingen. Men godiset avgör vad nästa vissling är värd.</p>
+ <p>Pipan behövs. Utan vissling kommer ingen. Men kakan avgör vad nästa vissling är värd.</p>
  <p>Människor är inte Miso. Vi pratar, planerar och följer råd från andra. Grundmönstret känner de flesta ändå igen från sin egen inkorg.</p>
 
  <h3>Hur fungerar modellen?</h3>
  <p>Miso håller reda på två tal.</p>
  <ul>
   <li><b>Nyhetsvärde.</b> Ett nytt ljud väcker intresse. Värdet sjunker med en fjärdedel för varje vissling, oavsett vad du gör.</li>
-  <li><b>Historik.</b> Börjar på noll. Stiger när Miso hittar godis och halveras när burken är tom.</li>
+  <li><b>Historik.</b> Börjar på noll. Stiger när Miso hittar en kaka och halveras när burken är tom.</li>
  </ul>
  <p>Tillsammans ger de pilens tjocklek, och den avgör hur fort Miso kommer. Det finns ingen slump. Samma val ger samma resultat.</p>
- <p>Siffrorna är valda så att godis lönar sig tydligt. Spelet visar en tanke. Det bevisar den inte. Miso är dessutom alltid lika sugen på godis, det finns inga obehagliga konsekvenser och bara en signal.</p>
+ <p>Siffrorna är valda så att kakor lönar sig tydligt. Spelet visar en tanke. Det bevisar den inte. Miso är dessutom alltid lika sugen på kakor, det finns inga obehagliga konsekvenser och bara en signal.</p>
 
  <h3>Läs vidare</h3>
  <ul>
@@ -283,7 +283,7 @@ function arrive(){
  const m=miso,fed=jar>0;m.state='stay';m.t=0;m.face=-1;m.fed=fed;visits++;current.fed=fed;model.visit(fed);
  float('+1 ♥','#d9713f');tone(980,.09);const sc=$('score');sc.classList.remove('bump');void sc.offsetWidth;sc.classList.add('bump');
  if(fed){jar--;joy=1;rings.push({x:m.x,y:m.y,t:0});for(let i=0;i<12;i++)particles.push({x:m.x,y:m.y-26,vx:(Math.random()-.5)*110,vy:-40-Math.random()*70,t:0,life:.7+Math.random()*.5,type:i%3});
-  tone(1260,.14,.075);say('Miso kom. Ett besök till!','Det låg godis i burken.');}
+  tone(1260,.14,.075);say('Miso kom. Ett besök till!','Det låg en kaka i burken.');}
  else{say('Miso kom. Ett besök till!','Burken var tom.');}
  updateStats();
 }
@@ -291,7 +291,7 @@ function step(dt){
  if(started&&!free){clock+=dt;if(clock>=TIME){clock=TIME;updateStats();running=false;finish();return;}}
  else if(started)clock+=dt;
  if(baking){baking.t+=dt;bakeTime+=dt;$('bakeFill').style.width=Math.min(100,100*baking.t/BAKE)+'%';
-  if(baking.t>=BAKE){log.push({bake:true,t0:baking.from,t1:clock});baking=null;jar++;baked++;$('bakeFill').style.width='0';tone(620,.08);tone(930,.1,.06);say('Ett godis i burken.','');updateButtons();}}
+  if(baking.t>=BAKE){log.push({bake:true,t0:baking.from,t1:clock});baking=null;jar++;baked++;$('bakeFill').style.width='0';tone(620,.08);tone(930,.1,.06);say('En kaka i burken.','');updateButtons();}}
  const m=miso;m.t+=dt;m.moving=false;
  const go=(tx,ty,speed)=>{const dx=tx-m.x,dy=ty-m.y,d=Math.hypot(dx,dy);if(d<2){m.x=tx;m.y=ty;return true;}const s=Math.min(d,speed*dt);m.x+=dx/d*s;m.y+=dy/d*s;m.moving=true;if(Math.abs(dx)>4)m.face=dx>0?1:-1;return false;};
  if(m.state==='react'){if(m.t>m.delay){m.state='coming';}}
@@ -306,9 +306,9 @@ function describe(a){
  if(!a.baked)t='Du bakade aldrig. Pipan fungerade medan ljudet var nytt. Sedan hade Miso inget skäl att skynda sig.';
  else if(!n)t='Miso hann aldrig fram.';
  else if(empty>fed)t=`Miso hittade en tom burk ${empty} av ${n} gånger. Varje tomt besök gjorde nästa vissling svagare.`;
- else if(empty>0)t=`Miso hittade godis ${fed} av ${n} gånger. De tomma besöken kostade fart.`;
- else t='Miso hittade godis varje gång. Därför räckte en enda vissling för att få den att springa.';
- const b=Math.round(a.bakeTime);return t+` Du lade ${b} ${b===1?'sekund':'sekunder'} på godis och ${TIME-b} på att vissla och vänta.`;
+ else if(empty>0)t=`Miso hittade en kaka ${fed} av ${n} gånger. De tomma besöken kostade fart.`;
+ else t='Miso hittade en kaka varje gång. Därför räckte en enda vissling för att få den att springa.';
+ const b=Math.round(a.bakeTime);return t+` Du lade ${b} ${b===1?'sekund':'sekunder'} på kakor och ${TIME-b} på att vissla och vänta.`;
 }
 function finish(){
  const seen=log.filter(e=>e.fed!==null&&!e.bake),a={n:attempts.length+1,score:visits,fed:seen.filter(e=>e.fed).length,baked,bakeTime,log:log.slice()};a.text=describe(a);attempts.push(a);
@@ -332,13 +332,13 @@ function chartSvg(a){
 }
 function renderResults(a){
  $('results').hidden=false;$('chart').innerHTML=chartSvg(a);
- $('resText').textContent='Varje punkt är en vissling. Ju högre upp, desto fortare kom Miso. Den som bara visslar får runt 8 besök. Med godis i burken varje gång går det att nå omkring 20.';
+ $('resText').textContent='Varje punkt är en vissling. Ju högre upp, desto fortare kom Miso. Den som bara visslar får runt 8 besök. Med kakor i burken varje gång går det att nå omkring 20.';
  $('tries').innerHTML=attempts.map(t=>`<tr><th scope="row">${t.n}</th><td>${t.score} ${t.score===1?'gång':'gånger'}</td><td>${t.baked}</td><td>${Math.round(t.bakeTime)} s</td><td><div class="mini">${t.log.filter(e=>!e.bake&&e.fed!==null).map(e=>`<i class="dot ${e.fed?'paid':'came'}"></i>`).join('')}</div></td></tr>`).join('');
 }
 
 // ---------- Knappar ----------
 function start(){newGame();running=true;$('overlay').hidden=true;$('whistle').focus({preventScroll:true});say(free?'Fri lek. Ingen klocka.':'Klockan startar vid ditt första tryck.','Vissla eller baka?');updateButtons();}
-function intro(){running=false;newGame();$('welcomeTitle').textContent=free?'Fri lek.':'Locka på Miso.';$('welcomeText').textContent=free?'Ingen klocka. Prova att bara vissla, och prova sedan att fylla burken.':'Den har aldrig hört en visselpipa. Burken är tom. Du har 60 sekunder.';$('start').textContent='Nu börjar vi!';$('overlay').hidden=false;say('Så många besök du hinner på 60 sekunder.','Titta på hur fort Miso kommer. Det visar hur väl pipan fungerar.');}
+function intro(){running=false;newGame();$('welcomeTitle').textContent=free?'Fri lek.':'En ny liten Miso.';$('welcomeText').textContent=free?'Ingen klocka. Prova att bara vissla, och prova sedan att fylla burken.':'Den har aldrig hört en visselpipa. Burken är tom. Du har 60 sekunder.';$('start').textContent='Nu börjar vi!';$('overlay').hidden=false;say('Så många besök du hinner på 60 sekunder.','Titta på hur fort Miso kommer. Det visar hur väl pipan fungerar.');}
 $('start').onclick=start;$('whistle').onclick=whistle;$('bake').onclick=bake;$('reset').onclick=intro;
 document.addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;const tag=e.target.tagName,ours=e.target.id==='whistle'||e.target.id==='bake',other=tag==='BUTTON'&&!ours||tag==='A';
  if(e.code==='Space'){if(other)return;e.preventDefault();whistle();}
@@ -351,7 +351,7 @@ function rounded(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r)
 const grass=Array.from({length:48},(_,i)=>({x:35+((i*179+53)%830),y:65+((i*73+37)%335)}));
 function drawHome(dt){
  ellipse(HOME.x,HOME.y+12,92,46,'#ccd5bf');ellipse(HOME.x,HOME.y+6,88,43,'#f3ead0');ctx.strokeStyle='#e2d5b1';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(HOME.x,HOME.y+6,74,34,0,0,Math.PI*2);ctx.stroke();
- // Burken visar hur mycket godis som finns kvar.
+ // Burken visar hur många kakor som finns kvar.
  const jx=HOME.x-52,jy=HOME.y-8;rounded(jx-17,jy-22,34,38,8,'#ffffff99','#b8c3a8');rounded(jx-13,jy-28,26,8,3,'#c99a4b');for(let i=0;i<jar;i++)ellipse(jx-7+(i%2)*14,jy+9-Math.floor(i/2)*10,5,4.5,'#dfa63f');
  ellipse(HOME.x+6,HOME.y+18,20,7,'#d9cfae');rounded(HOME.x-10,HOME.y-18,32,36,13,'#5f7f8f');ellipse(HOME.x+6,HOME.y-30,14,14,'#f1d3b3');ellipse(HOME.x+11,HOME.y-32,1.8,2.4,'#344630');
  rounded(HOME.x+18,HOME.y-29,15,7,3,'#e8b85a');ellipse(HOME.x+33,HOME.y-25,5.5,5.5,'#e8b85a');
