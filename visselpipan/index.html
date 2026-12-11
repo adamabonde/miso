@@ -80,7 +80,7 @@ canvas{display:block;width:100%;aspect-ratio:900/440;touch-action:manipulation;g
 </style>
 <div class="world">
  <div class="timer" aria-label="Sekunder kvar"><b id="clock">60</b> s</div>
- <div class="score" id="score" aria-hidden="true"><span>♥</span><b id="scoreN">0</b></div>
+ <div class="score" id="score" aria-hidden="true"><b id="scoreN">0</b> besök</div>
  <canvas id="scene" width="900" height="440" role="img" aria-label="En trädgård. Du sitter till vänster med en visselpipa och en kakburk. Miso, en liten grön varelse, håller till en bit bort.">Din webbläsare behöver stöd för canvas.</canvas>
  <div class="overlay" id="overlay">
   <div class="welcome">
@@ -249,14 +249,14 @@ const $=id=>document.getElementById(id),canvas=$('scene'),ctx=canvas.getContext(
 const WW=innerWidth<620?600:900;canvas.width=WW;canvas.style.aspectRatio=WW+'/440';
 const TIME=60,BAKE=2,JAR=6,HOME={x:150,y:262},SPOT={x:232,y:268},DEN={x:WW*.74,y:248},DIST=Math.hypot(WW*.74-232,20);
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let model,miso,log,current,free=false,running=false,clock,started,jar,baked,bakeTime,baking,visits,attempts=[],sound=false,audio=null,last=0,particles=[],rings=[],waves=[],floats=[],joy=0,bubble=null;
+let model,miso,log,current,free=false,running=false,clock,started,jar,baked,bakeTime,baking,visits,attempts=[],sound=false,audio=null,last=0,particles=[],rings=[],waves=[],floats=[],joy=0,sad=0,bubble=null;
 
 function say(a,b){$('feedback').textContent=a;$('subfeedback').textContent=b;}
 function tone(freq,duration,delay=0,to=.75){if(!sound)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();audio.resume();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type='sine';o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(freq*to,t+duration);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.1,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+duration+.01);}catch(e){sound=false;}}
 
 function newGame(){
  model=new WhistleModel();miso={x:DEN.x,y:DEN.y,state:'home',t:0,face:-1,moving:false,speed:0};
- log=[];current=null;clock=0;started=false;jar=0;baked=0;bakeTime=0;baking=null;visits=0;particles=[];rings=[];waves=[];floats=[];joy=0;bubble=null;
+ log=[];current=null;clock=0;started=false;jar=0;baked=0;bakeTime=0;baking=null;visits=0;particles=[];rings=[];waves=[];floats=[];joy=0;sad=0;bubble=null;
  
  $('bakeFill').style.width='0';updateStats();updateButtons();
 }
@@ -284,10 +284,10 @@ function bake(){
 function float(text,color){floats.push({text,color,x:miso.x,y:miso.y-70,t:0});}
 function arrive(){
  const m=miso,fed=jar>0;m.state='stay';m.t=0;m.face=-1;m.fed=fed;visits++;current.fed=fed;model.visit(fed);
- float('+1 ♥','#d9713f');tone(980,.09);const sc=$('score');sc.classList.remove('bump');void sc.offsetWidth;sc.classList.add('bump');
- if(fed){jar--;joy=1;rings.push({x:m.x,y:m.y,t:0});for(let i=0;i<12;i++)particles.push({x:m.x,y:m.y-26,vx:(Math.random()-.5)*110,vy:-40-Math.random()*70,t:0,life:.7+Math.random()*.5,type:i%3});
+ tone(980,.09);const sc=$('score');sc.classList.remove('bump');void sc.offsetWidth;sc.classList.add('bump');
+ if(fed){jar--;joy=1;float('+ ♥','#d9713f');rings.push({x:m.x,y:m.y,t:0});for(let i=0;i<12;i++)particles.push({x:m.x,y:m.y-26,vx:(Math.random()-.5)*110,vy:-40-Math.random()*70,t:0,life:.7+Math.random()*.5,type:i%3});
   tone(1260,.14,.075);say('Miso kom. Ett besök till!','Det låg en kaka i burken.');}
- else{say('Miso kom. Ett besök till!','Burken var tom.');}
+ else{sad=1;bubble={text:'…',t:0,life:.9};say('Miso kom. Ett besök till!','Burken var tom. Miso blev besviken.');}
  updateStats();
 }
 function step(dt){
@@ -367,12 +367,12 @@ function drawMiso(time,dt){
  ellipse(x,y+15,31,9,'#a5b68b55');
   ctx.save();ctx.translate(x,y-bounce-joy*7);ctx.rotate(moving?wiggle*.035:0);
  for(let i=-1;i<=1;i++)ellipse(i*16,13+Math.sin(time*13+i*2)*(moving?3:0),7,5,'#85a66d');
- const perk=(m.state==='react'||quick)?-5:(m.moving&&m.speed<70)?4:0;
+ const down=sad>.15,perk=down?8:(m.state==='react'||quick)?-5:(m.moving&&m.speed<70)?4:0;
  ctx.strokeStyle='#93b779';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-12,-27);ctx.quadraticCurveTo(-22,-45+perk,-18+Math.sin(time*3)*3,-48+perk);ctx.moveTo(10,-29);ctx.quadraticCurveTo(16,-47+perk,22+Math.sin(time*3+.6)*3,-43+perk);ctx.stroke();ellipse(-18+Math.sin(time*3)*3,-48+perk,5,5,'#aacb87');ellipse(22+Math.sin(time*3+.6)*3,-43+perk,5,5,'#aacb87');
  const grad=ctx.createRadialGradient(-12,-21,4,0,-6,42);grad.addColorStop(0,'#d7e9ae');grad.addColorStop(.65,'#b7d58d');grad.addColorStop(1,'#93b970');ctx.fillStyle=grad;ctx.beginPath();ctx.moveTo(-33,4);ctx.bezierCurveTo(-39,-17,-23,-36,-3,-35);ctx.bezierCurveTo(17,-40,34,-23,34,-2);ctx.bezierCurveTo(36,20,-28,24,-33,4);ctx.fill();
  ellipse(-19,1,7,4,'#e6bca0aa');ellipse(19,1,7,4,'#e6bca0aa');const blink=Math.sin(time*.7)>.994;
- for(const ex of [-11,12]){if(joy>.3||blink){ctx.strokeStyle='#364b34';ctx.lineWidth=2.6;ctx.beginPath();ctx.arc(ex,-8,4,Math.PI,0);ctx.stroke();}else{ellipse(ex+m.face*1.5,-8,4.2,5.6,'#344630');ellipse(ex+m.face*1.5+1,-10,1.3,1.6,'#ffffed');}}
- ctx.strokeStyle='#52683f';ctx.lineWidth=1.7;ctx.beginPath();ctx.arc(1,-1,joy>.3?5:3.5,0,Math.PI);ctx.stroke();ellipse(-18,-24,8,3,'#e6f1cd77');ctx.restore();
+ for(const ex of [-11,12]){if(down){const sd=ex<0?1:-1;ellipse(ex,-6.5,4,4.8,'#344630');ellipse(ex-.5,-5,1.2,1.4,'#ffffed');ctx.strokeStyle='#364b34';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(ex-sd*6,-14);ctx.lineTo(ex+sd*5,-17.5);ctx.stroke();}else if(joy>.3||blink){ctx.strokeStyle='#364b34';ctx.lineWidth=2.6;ctx.beginPath();ctx.arc(ex,-8,4,Math.PI,0);ctx.stroke();}else{ellipse(ex+m.face*1.5,-8,4.2,5.6,'#344630');ellipse(ex+m.face*1.5+1,-10,1.3,1.6,'#ffffed');}}
+ ctx.strokeStyle='#52683f';ctx.lineWidth=1.7;ctx.beginPath();if(down)ctx.arc(1,4,4,Math.PI*1.15,Math.PI*1.85);else ctx.arc(1,-1,joy>.3?5:3.5,0,Math.PI);ctx.stroke();ellipse(-18,-24,8,3,'#e6f1cd77');ctx.restore();
  ctx.textAlign='center';
  if(bubble){bubble.t+=dt;const a=Math.min(1,bubble.t*10)*Math.max(0,Math.min(1,(bubble.life-bubble.t)*6));ctx.globalAlpha=a;rounded(x+16,y-84,30,28,11,'#fffdf4','#cfd6c0');ctx.fillStyle='#344d38';ctx.font='700 18px system-ui';ctx.fillText(bubble.text,x+31,y-64);ctx.globalAlpha=1;if(bubble.t>bubble.life)bubble=null;}
 }
@@ -386,7 +386,7 @@ function draw(time,dt){
  drawMiso(time,dt);
  for(const p of particles){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=95*dt;ctx.globalAlpha=Math.max(0,1-p.t/p.life);ctx.fillStyle=['#e1ac50','#fff9df','#92b977'][p.type];if(p.type===0){ctx.font='18px system-ui';ctx.fillText('♥',p.x,p.y);}else ellipse(p.x,p.y,3,3,ctx.fillStyle);}ctx.globalAlpha=1;particles=particles.filter(p=>p.t<p.life);
  for(const f of floats){f.t+=dt;ctx.globalAlpha=Math.max(0,1-f.t/1.3);ctx.font='700 17px system-ui';ctx.textAlign='center';ctx.fillStyle=f.color;ctx.fillText(f.text,f.x+8,f.y-f.t*26);}ctx.globalAlpha=1;floats=floats.filter(f=>f.t<1.3);
- joy=Math.max(0,joy-dt*1.4);
+ joy=Math.max(0,joy-dt*1.4);sad=Math.max(0,sad-dt*.5);
 }
 function frame(stamp){const dt=last?Math.min((stamp-last)/1000,.05):0;last=stamp;if(running)step(dt);draw(stamp/1000,dt);requestAnimationFrame(frame);}
 newGame();requestAnimationFrame(frame);
